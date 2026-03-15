@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Para Yesi ❤️</title>
+
+<style>
+
+body{
+margin:0;
+font-family: 'Segoe UI', sans-serif;
+background: linear-gradient(135deg,#ff758c,#ff7eb3);
+text-align:center;
+color:white;
+overflow-x:hidden;
+}
+
+.container{
+padding:20px;
+}
+
+h1{
+font-size:40px;
+}
+
+button{
+padding:15px 25px;
+font-size:18px;
+border:none;
+border-radius:10px;
+background:#ff2e63;
+color:white;
+cursor:pointer;
+margin-top:20px;
+}
+
+button:hover{
+background:#ff0040;
+}
+
+.carta{
+display:none;
+background:white;
+color:#333;
+padding:25px;
+border-radius:12px;
+margin-top:20px;
+max-width:700px;
+margin-left:auto;
+margin-right:auto;
+}
+
+.poema{
+font-style:italic;
+margin-top:15px;
+}
+
+.contador{
+font-size:20px;
+margin-top:15px;
+}
+
+.galeria{
+margin-top:30px;
+}
+
+.galeria img{
+width:220px;
+border-radius:12px;
+margin:10px;
+opacity:0;
+transform:translateY(20px);
+transition:1s;
+}
+
+video{
+width:80%;
+border-radius:12px;
+margin-top:25px;
+}
+
+.sorpresa{
+display:none;
+margin-top:30px;
+font-size:24px;
+font-weight:bold;
+}
+
+.corazon{
+position:fixed;
+color:red;
+animation:flotar 6s linear infinite;
+}
+
+@keyframes flotar{
+
+0%{
+transform:translateY(100vh);
+opacity:1;
+}
+
+100%{
+transform:translateY(-10vh);
+opacity:0;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<audio autoplay loop>
+<source src="cancion.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+<h1>Yesi ❤️</h1>
+
+<p>Esta página es solo una pequeña parte de todo el amor que siento por ti.</p>
+
+<div class="contador" id="contador"></div>
+
+<p style="font-size:28px">Nuestro amor es infinito ♾️</p>
+
+<button onclick="abrirCarta()">Abrir carta 💌</button>
+
+<div class="carta" id="carta">
+
+<h2>Mi querida Yesi</h2>
+
+<p>
+Desde el día en que llegaste a mi vida, algo cambió dentro de mí.  
+No fue solo cariño… fue una sensación profunda de que contigo
+todo tiene más sentido.
+</p>
+
+<p>
+Tus ojos verdes tienen una forma especial de iluminar mi mundo,
+y tu carita hermosa tiene el poder de calmar mi corazón incluso
+en los días difíciles.
+</p>
+
+<div class="poema">
+
+Tus ojos verdes son mi calma,<br>
+tu sonrisa mi alegría,<br>
+y en cada latido de mi corazón<br>
+aparece tu nombre… Yesi.
+
+</div>
+
+<p>
+Desde el <b>07 de febrero de 2026</b> empezó esta historia,
+y cada día me doy cuenta de algo:
+</p>
+
+<p>
+
+<b>me sigo enamorando más de ti.</b>
+
+</p>
+
+<p>
+No sé qué nos traerá el futuro,
+pero sí sé algo con certeza:
+mi amor por ti no tiene límites,
+no tiene final,
+y crece cada día más.
+</p>
+
+</div>
+
+<h2>Nuestros recuerdos 📸</h2>
+
+<div class="galeria">
+
+<img src="foto1.jpg">
+<img src="foto2.jpg">
+<img src="foto3.jpg">
+<img src="foto5.jpg">
+
+</div>
+
+<h2>Un video para ti 🎥</h2>
+
+<video controls>
+
+<source src="video.mp4" type="video/mp4">
+
+</video>
+
+<br>
+
+<button onclick="mostrarSorpresa()">Mensaje final ❤️</button>
+
+<div class="sorpresa" id="sorpresa">
+
+Yesi…  
+si algún día dudas de cuánto te amo,  
+recuerda esto:
+
+<b>eres el amor de mi vida.</b>
+
+❤️
+
+</div>
+
+</div>
+
+<script>
+
+/* contador de amor */
+
+function actualizarContador(){
+
+const inicio = new Date("2026-02-07T00:00:00");
+
+const ahora = new Date();
+
+const diferencia = ahora - inicio;
+
+const dias = Math.floor(diferencia/(1000*60*60*24));
+
+const horas = Math.floor((diferencia/(1000*60*60))%24);
+
+const minutos = Math.floor((diferencia/(1000*60))%60);
+
+document.getElementById("contador").innerHTML=
+"Llevamos juntos: "+dias+" días "+horas+" horas "+minutos+" minutos ❤️";
+
+}
+
+setInterval(actualizarContador,1000);
+
+/* abrir carta */
+
+function abrirCarta(){
+
+document.getElementById("carta").style.display="block";
+
+}
+
+/* fotos aparecen poco a poco */
+
+let fotos=document.querySelectorAll(".galeria img");
+
+let i=0;
+
+function mostrarFotos(){
+
+if(i<fotos.length){
+
+fotos[i].style.opacity=1;
+fotos[i].style.transform="translateY(0)";
+i++;
+
+setTimeout(mostrarFotos,800);
+
+}
+
+}
+
+mostrarFotos();
+
+/* sorpresa */
+
+function mostrarSorpresa(){
+
+document.getElementById("sorpresa").style.display="block";
+
+}
+
+/* corazones flotando */
+
+function crearCorazon(){
+
+const corazon=document.createElement("div");
+
+corazon.classList.add("corazon");
+
+corazon.innerHTML="❤️";
+
+corazon.style.left=Math.random()*100+"vw";
+
+corazon.style.fontSize=Math.random()*20+20+"px";
+
+document.body.appendChild(corazon);
+
+setTimeout(()=>{
+
+corazon.remove();
+
+},6000);
+
+}
+
+setInterval(crearCorazon,500);
+
+</script>
+
+</body>
+</html>
